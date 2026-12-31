@@ -1,0 +1,33 @@
+{
+  "name": "errata-2026",
+  "private": true,
+  "version": "1.0.0",
+  "description": "An archive of my 2026, organised by what I got wrong.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "portless errata-2026 -- vite",
+    "build": "vite build",
+    "preview": "portless errata-2026 -- vite preview",
+    "lint": "oxlint --deny-warnings .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/*.test.ts'",
+    "sync": "node scripts/sync.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "packageManager": "pnpm@11.10.0",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

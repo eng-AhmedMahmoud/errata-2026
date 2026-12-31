@@ -1,0 +1,14 @@
+{
+  "checkedOn": "2026-12-31",
+  "standing": {
+    "rate-limit": true,
+    "error-hook": true,
+    "route-focus": true,
+    "weak-etag": true,
+    "insert-then-act": true,
+    "hook-fails-open": true,
+    "outbox-order": true,
+    "grace-window": true,
+    "partition-check": true
+  }
+}

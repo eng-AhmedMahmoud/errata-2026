@@ -1,0 +1,494 @@
+[
+  {
+    "id": 4008686,
+    "title": "React Server Components in Production: Lessons from 2026",
+    "url": "https://dev.to/ahmed_mahmoud360/react-server-components-in-production-lessons-from-2026-502",
+    "publishedOn": "2026-06-28"
+  },
+  {
+    "id": 4008695,
+    "title": "Signals vs React Compiler: The Fine-Grained Reactivity Showdown",
+    "url": "https://dev.to/ahmed_mahmoud360/signals-vs-react-compiler-the-fine-grained-reactivity-showdown-2d0j",
+    "publishedOn": "2026-06-28"
+  },
+  {
+    "id": 4008700,
+    "title": "Building AI-Native Frontends with Claude Code and MCP",
+    "url": "https://dev.to/ahmed_mahmoud360/building-ai-native-frontends-with-claude-code-and-mcp-n1m",
+    "publishedOn": "2026-06-28"
+  },
+  {
+    "id": 4028960,
+    "title": "GEO in 2026: How to Get Cited by ChatGPT, Perplexity & Claude",
+    "url": "https://dev.to/ahmed_mahmoud360/geo-in-2026-how-to-get-cited-by-chatgpt-perplexity-claude-4no3",
+    "publishedOn": "2026-06-30"
+  },
+  {
+    "id": 4029406,
+    "title": "Shipping with the Claude Agent SDK: 6 Patterns That Survived Production",
+    "url": "https://dev.to/ahmed_mahmoud360/shipping-with-the-claude-agent-sdk-6-patterns-that-survived-production-132e",
+    "publishedOn": "2026-06-30"
+  },
+  {
+    "id": 4029562,
+    "title": "Next.js 15.5 Cache Components: The RSC Caching Story Finally Clicks",
+    "url": "https://dev.to/ahmed_mahmoud360/nextjs-155-cache-components-the-rsc-caching-story-finally-clicks-3d6c",
+    "publishedOn": "2026-06-30"
+  },
+  {
+    "id": 4080579,
+    "title": "Upgrading to Next.js 16: Field Notes from Two Production Apps",
+    "url": "https://dev.to/ahmed_mahmoud360/upgrading-to-nextjs-16-field-notes-from-two-production-apps-mj7",
+    "publishedOn": "2026-07-06"
+  },
+  {
+    "id": 4122038,
+    "title": "Tailwind CSS v4: What Actually Changed and How I Migrated Two Projects",
+    "url": "https://dev.to/ahmed_mahmoud360/tailwind-css-v4-what-actually-changed-and-how-i-migrated-two-projects-2f7b",
+    "publishedOn": "2026-07-11"
+  },
+  {
+    "id": 4122700,
+    "title": "useOptimistic in React 19: Patterns and Pitfalls from Real Forms",
+    "url": "https://dev.to/ahmed_mahmoud360/useoptimistic-in-react-19-patterns-and-pitfalls-from-real-forms-41em",
+    "publishedOn": "2026-07-12"
+  },
+  {
+    "id": 4122717,
+    "title": "TanStack Query in 2026: What Server Components Didn't Replace",
+    "url": "https://dev.to/ahmed_mahmoud360/tanstack-query-in-2026-what-server-components-didnt-replace-5d49",
+    "publishedOn": "2026-07-12"
+  },
+  {
+    "id": 4122728,
+    "title": "I Replaced ESLint and Prettier with Biome on Two Production Repos",
+    "url": "https://dev.to/ahmed_mahmoud360/i-replaced-eslint-and-prettier-with-biome-on-two-production-repos-2m2a",
+    "publishedOn": "2026-07-12"
+  },
+  {
+    "id": 4122744,
+    "title": "Partial Prerendering in Next.js: The Static Shell + Dynamic Stream Model",
+    "url": "https://dev.to/ahmed_mahmoud360/partial-prerendering-in-nextjs-the-static-shell-dynamic-stream-model-16hh",
+    "publishedOn": "2026-07-12"
+  },
+  {
+    "id": 4122752,
+    "title": "React Compiler in 2026: What It Actually Memoizes (And What It Doesn't)",
+    "url": "https://dev.to/ahmed_mahmoud360/react-compiler-in-2026-what-it-actually-memoizes-and-what-it-doesnt-5ga1",
+    "publishedOn": "2026-07-12"
+  },
+  {
+    "id": 4129166,
+    "title": "Next.js Server Actions Are Public Endpoints: How I Lock Them Down",
+    "url": "https://dev.to/ahmed_mahmoud360/nextjs-server-actions-are-public-endpoints-how-i-lock-them-down-34fa",
+    "publishedOn": "2026-07-13"
+  },
+  {
+    "id": 4155095,
+    "title": "Fixing INP: Field Notes on Interaction to Next Paint in a React App",
+    "url": "https://dev.to/ahmed_mahmoud360/fixing-inp-field-notes-on-interaction-to-next-paint-in-a-react-app-32fa",
+    "publishedOn": "2026-07-16"
+  },
+  {
+    "id": 4157457,
+    "title": "Debugging Hydration Mismatches in the Next.js App Router",
+    "url": "https://dev.to/ahmed_mahmoud360/debugging-hydration-mismatches-in-the-nextjs-app-router-1em6",
+    "publishedOn": "2026-07-16"
+  },
+  {
+    "id": 4171875,
+    "title": "View Transitions in Next.js: How I Added Animated Page Changes Without a Library",
+    "url": "https://dev.to/ahmed_mahmoud360/view-transitions-in-nextjs-how-i-added-animated-page-changes-without-a-library-2a1a",
+    "publishedOn": "2026-07-18"
+  },
+  {
+    "id": 4180575,
+    "title": "Error Handling in the Next.js App Router: How I Stopped One Throw From Blanking the Page",
+    "url": "https://dev.to/ahmed_mahmoud360/error-handling-in-the-nextjs-app-router-how-i-stopped-one-throw-from-blanking-the-page-a3d",
+    "publishedOn": "2026-07-19"
+  },
+  {
+    "id": 4188387,
+    "title": "URL State in the Next.js App Router: How I Stopped Losing UI State on Refresh",
+    "url": "https://dev.to/ahmed_mahmoud360/url-state-in-the-nextjs-app-router-how-i-stopped-losing-ui-state-on-refresh-1bk0",
+    "publishedOn": "2026-07-20"
+  },
+  {
+    "id": 4193406,
+    "title": "Route Handlers vs Server Actions in Next.js: When I Reach for Each",
+    "url": "https://dev.to/ahmed_mahmoud360/route-handlers-vs-server-actions-in-nextjs-when-i-reach-for-each-i5m",
+    "publishedOn": "2026-07-21"
+  },
+  {
+    "id": 4202482,
+    "title": "What Changed in Zod 4, and How I Migrated Production Schemas",
+    "url": "https://dev.to/ahmed_mahmoud360/what-changed-in-zod-4-and-how-i-migrated-production-schemas-di0",
+    "publishedOn": "2026-07-22"
+  },
+  {
+    "id": 4211399,
+    "title": "Streaming AI Responses in Next.js: SSE, Fetch Streams, and What Breaks in Production",
+    "url": "https://dev.to/ahmed_mahmoud360/streaming-ai-responses-in-nextjs-sse-fetch-streams-and-what-breaks-in-production-4f76",
+    "publishedOn": "2026-07-23"
+  },
+  {
+    "id": 4231185,
+    "title": "Shipping a Bilingual Next.js App in English and Arabic: Routing, RTL, and What Crawlers Actually See",
+    "url": "https://dev.to/ahmed_mahmoud360/shipping-a-bilingual-nextjs-app-in-english-and-arabic-routing-rtl-and-what-crawlers-actually-see-517i",
+    "publishedOn": "2026-07-25"
+  },
+  {
+    "id": 4238844,
+    "title": "Next.js Middleware in 2026: Auth Guards, A/B Tests, and What Belongs at the Edge",
+    "url": "https://dev.to/ahmed_mahmoud360/nextjs-middleware-in-2026-auth-guards-ab-tests-and-what-belongs-at-the-edge-10f5",
+    "publishedOn": "2026-07-26"
+  },
+  {
+    "id": 4248287,
+    "title": "WebSockets on Vercel Functions: Real-Time Without a Separate Server",
+    "url": "https://dev.to/ahmed_mahmoud360/websockets-on-vercel-functions-real-time-without-a-separate-server-f8",
+    "publishedOn": "2026-07-27"
+  },
+  {
+    "id": 4281479,
+    "title": "One API Key for Every Model: Field Notes on the Vercel AI Gateway",
+    "url": "https://dev.to/ahmed_mahmoud360/one-api-key-for-every-model-field-notes-on-the-vercel-ai-gateway-4anm",
+    "publishedOn": "2026-07-31"
+  },
+  {
+    "id": 4285332,
+    "title": "AbortController Beyond fetch: The Cancellation Patterns I Use in Every React App",
+    "url": "https://dev.to/ahmed_mahmoud360/abortcontroller-beyond-fetch-the-cancellation-patterns-i-use-in-every-react-app-3i3n",
+    "publishedOn": "2026-08-01"
+  },
+  {
+    "id": 4291292,
+    "title": "Node.js Runs TypeScript Now: Field Notes on Native Type Stripping",
+    "url": "https://dev.to/ahmed_mahmoud360/nodejs-runs-typescript-now-field-notes-on-native-type-stripping-8b4",
+    "publishedOn": "2026-08-02"
+  },
+  {
+    "id": 4337355,
+    "title": "Getting Typed JSON Out of LLMs: Field Notes on generateObject",
+    "url": "https://dev.to/ahmed_mahmoud360/getting-typed-json-out-of-llms-field-notes-on-generateobject-45hk",
+    "publishedOn": "2026-08-07"
+  },
+  {
+    "id": 4346533,
+    "title": "Node.js Has a Test Runner Now: Field Notes on Dropping Jest for Scripts and Libraries",
+    "url": "https://dev.to/ahmed_mahmoud360/nodejs-has-a-test-runner-now-field-notes-on-dropping-jest-for-scripts-and-libraries-i89",
+    "publishedOn": "2026-08-08"
+  },
+  {
+    "id": 4351994,
+    "title": "Running AI-Generated Code Safely: Field Notes on Vercel Sandbox",
+    "url": "https://dev.to/ahmed_mahmoud360/running-ai-generated-code-safely-field-notes-on-vercel-sandbox-3g4e",
+    "publishedOn": "2026-08-09"
+  },
+  {
+    "id": 4357479,
+    "title": "Background Jobs on Vercel in 2026: Field Notes on waitUntil, Queues, Workflow, and Cron",
+    "url": "https://dev.to/ahmed_mahmoud360/background-jobs-on-vercel-in-2026-field-notes-on-waituntil-queues-workflow-and-cron-1l6g",
+    "publishedOn": "2026-08-10"
+  },
+  {
+    "id": 4366059,
+    "title": "Modern CSS Deleted My Layout JavaScript: Field Notes on Container Queries, :has(), and Subgrid",
+    "url": "https://dev.to/ahmed_mahmoud360/modern-css-deleted-my-layout-javascript-field-notes-on-container-queries-has-and-subgrid-4o6j",
+    "publishedOn": "2026-08-11"
+  },
+  {
+    "id": 4384723,
+    "title": "Passkeys in Production: Field Notes on WebAuthn, Conditional UI, and the RP ID That Broke My Login",
+    "url": "https://dev.to/ahmed_mahmoud360/passkeys-in-production-field-notes-on-webauthn-conditional-ui-and-the-rp-id-that-broke-my-login-5aop",
+    "publishedOn": "2026-08-13"
+  },
+  {
+    "id": 4393501,
+    "title": "Content Security Policy in the Next.js App Router: Field Notes on Nonces, strict-dynamic, and the Middleware That Made Every Page Dynamic",
+    "url": "https://dev.to/ahmed_mahmoud360/content-security-policy-in-the-nextjs-app-router-field-notes-on-nonces-strict-dynamic-and-the-16d5",
+    "publishedOn": "2026-08-14"
+  },
+  {
+    "id": 4414642,
+    "title": "Web Push in the Next.js App Router: Field Notes on Service Workers, VAPID, and the iOS Rule That Silently Blocks Everything",
+    "url": "https://dev.to/ahmed_mahmoud360/web-push-in-the-nextjs-app-router-field-notes-on-service-workers-vapid-and-the-ios-rule-that-1oj2",
+    "publishedOn": "2026-08-17"
+  },
+  {
+    "id": 4423017,
+    "title": "File Uploads in the Next.js App Router: Field Notes on Vercel Blob, Client Uploads, and the Callback That Never Fires on localhost",
+    "url": "https://dev.to/ahmed_mahmoud360/file-uploads-in-the-nextjs-app-router-field-notes-on-vercel-blob-client-uploads-and-the-4359",
+    "publishedOn": "2026-08-18"
+  },
+  {
+    "id": 4431448,
+    "title": "Rate Limiting in the Next.js App Router: Field Notes on Middleware, Redis, and the Server Action That Looks Like Every Other POST",
+    "url": "https://dev.to/ahmed_mahmoud360/rate-limiting-in-the-nextjs-app-router-field-notes-on-middleware-redis-and-the-server-action-2lh2",
+    "publishedOn": "2026-08-19"
+  },
+  {
+    "id": 4462008,
+    "title": "next/image in Next.js 16: Field Notes on LCP, the sizes Prop That Doubles Bandwidth, and What Optimization Costs",
+    "url": "https://dev.to/ahmed_mahmoud360/nextimage-in-nextjs-16-field-notes-on-lcp-the-sizes-prop-that-doubles-bandwidth-and-what-3oh5",
+    "publishedOn": "2026-08-22"
+  },
+  {
+    "id": 4471910,
+    "title": "Webhooks in the Next.js App Router: Field Notes on Raw Bodies, Signature Verification, and Returning 200 Before the Work",
+    "url": "https://dev.to/ahmed_mahmoud360/webhooks-in-the-nextjs-app-router-field-notes-on-raw-bodies-signature-verification-and-1bc6",
+    "publishedOn": "2026-08-24"
+  },
+  {
+    "id": 4481280,
+    "title": "Environment Variables in Next.js: Field Notes on NEXT_PUBLIC_ Inlining, the Secret That Almost Shipped, and Failing the Build with Zod",
+    "url": "https://dev.to/ahmed_mahmoud360/environment-variables-in-nextjs-field-notes-on-nextpublic-inlining-the-secret-that-almost-3o33",
+    "publishedOn": "2026-08-25"
+  },
+  {
+    "id": 4510301,
+    "title": "Database Connections in Serverless: Field Notes on Pool Math, PgBouncer Transaction Mode, and the Singleton HMR Kept Recreating",
+    "url": "https://dev.to/ahmed_mahmoud360/database-connections-in-serverless-field-notes-on-pool-math-pgbouncer-transaction-mode-and-the-1bgb",
+    "publishedOn": "2026-08-28"
+  },
+  {
+    "id": 4533454,
+    "title": "Observability in the Next.js App Router: Field Notes on instrumentation.ts, onRequestError, and the Trace That Leaked Across Requests",
+    "url": "https://dev.to/ahmed_mahmoud360/observability-in-the-nextjs-app-router-field-notes-on-instrumentationts-onrequesterror-and-the-3ke3",
+    "publishedOn": "2026-08-31"
+  },
+  {
+    "id": 4542787,
+    "title": "Parallel Routes and Intercepting Routes in the Next.js App Router: Field Notes on the Photo-Modal Pattern",
+    "url": "https://dev.to/ahmed_mahmoud360/parallel-routes-and-intercepting-routes-in-the-nextjs-app-router-field-notes-on-the-photo-modal-56ko",
+    "publishedOn": "2026-09-01"
+  },
+  {
+    "id": 4552636,
+    "title": "Temporal in Production: Field Notes on Replacing JavaScript Date, the Same-Day Bug, and What Doesn't Cross the RSC Boundary",
+    "url": "https://dev.to/ahmed_mahmoud360/temporal-in-production-field-notes-on-replacing-javascript-date-the-same-day-bug-and-what-20cl",
+    "publishedOn": "2026-09-02"
+  },
+  {
+    "id": 4562150,
+    "title": "Turborepo in a Real Monorepo: Field Notes on Cache Misses, NEXT_PUBLIC Poisoning, and the tasks Key That Replaced pipeline",
+    "url": "https://dev.to/ahmed_mahmoud360/turborepo-in-a-real-monorepo-field-notes-on-cache-misses-nextpublic-poisoning-and-the-tasks-key-4ojn",
+    "publishedOn": "2026-09-03"
+  },
+  {
+    "id": 4579963,
+    "title": "Web Workers in the Next.js App Router: Field Notes on import.meta.url, DataCloneError, and What a Worker Cannot Fix",
+    "url": "https://dev.to/ahmed_mahmoud360/web-workers-in-the-nextjs-app-router-field-notes-on-importmetaurl-datacloneerror-and-what-a-ood",
+    "publishedOn": "2026-09-05"
+  },
+  {
+    "id": 4588756,
+    "title": "Hybrid Search in Postgres with pgvector: Field Notes on HNSW, tsvector, and Why Pure Vector Search Missed Exact Matches",
+    "url": "https://dev.to/ahmed_mahmoud360/hybrid-search-in-postgres-with-pgvector-field-notes-on-hnsw-tsvector-and-why-pure-vector-search-1a18",
+    "publishedOn": "2026-09-06"
+  },
+  {
+    "id": 4647406,
+    "title": "npm Supply-Chain Hardening in 2026: Lifecycle Scripts, minimumReleaseAge, and the Postinstall I Stopped Trusting",
+    "url": "https://dev.to/ahmed_mahmoud360/npm-supply-chain-hardening-in-2026-lifecycle-scripts-minimumreleaseage-and-the-postinstall-i-52b5",
+    "publishedOn": "2026-09-14"
+  },
+  {
+    "id": 4704043,
+    "title": "Zero-Downtime Postgres Migrations: Field Notes on Expand/Contract, lock_timeout, and the ALTER TABLE That Queued Behind One Slow Query",
+    "url": "https://dev.to/ahmed_mahmoud360/zero-downtime-postgres-migrations-field-notes-on-expandcontract-locktimeout-and-the-alter-3d3m",
+    "publishedOn": "2026-09-21"
+  },
+  {
+    "id": 4729981,
+    "title": "Focus Management in the Next.js App Router: Field Notes on the Route Change That Loses Focus, inert, and Native dialog",
+    "url": "https://dev.to/ahmed_mahmoud360/focus-management-in-the-nextjs-app-router-field-notes-on-the-route-change-that-loses-focus-295d",
+    "publishedOn": "2026-09-24"
+  },
+  {
+    "id": 4738757,
+    "title": "Why My Next.js Client Bundle Was Bigger Than I Thought: Barrel Files, optimizePackageImports, and the 'use client' Boundary",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-nextjs-client-bundle-was-bigger-than-i-thought-barrel-files-optimizepackageimports-and-212p",
+    "publishedOn": "2026-09-25"
+  },
+  {
+    "id": 4794567,
+    "title": "How I Test an LLM Feature: Field Notes on Golden Sets, LLM-as-Judge, and Eval Gates in CI",
+    "url": "https://dev.to/ahmed_mahmoud360/how-i-test-an-llm-feature-field-notes-on-golden-sets-llm-as-judge-and-eval-gates-in-ci-3aog",
+    "publishedOn": "2026-10-04"
+  },
+  {
+    "id": 4804913,
+    "title": "Why My TypeScript Typecheck Got Slow: Field Notes on tsgo, Project References, and isolatedDeclarations",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-typescript-typecheck-got-slow-field-notes-on-tsgo-project-references-and-2lhp",
+    "publishedOn": "2026-10-06"
+  },
+  {
+    "id": 4810315,
+    "title": "Why My LLM Feature Cost More Than It Should: Field Notes on Prompt Caching, Cache Breakpoints, and the Timestamp That Killed Every Hit",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-llm-feature-cost-more-than-it-should-field-notes-on-prompt-caching-cache-breakpoints-and-46jd",
+    "publishedOn": "2026-10-07"
+  },
+  {
+    "id": 4836140,
+    "title": "Why My Package Broke in a CommonJS App: Field Notes on require(esm), the exports Map, and the Dual Package Hazard",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-package-broke-in-a-commonjs-app-field-notes-on-requireesm-the-exports-map-and-the-dual-58g1",
+    "publishedOn": "2026-10-12"
+  },
+  {
+    "id": 4854295,
+    "title": "Why My Fonts Caused Layout Shift: Field Notes on next/font, size-adjust, and Arabic Fallback Metrics",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-fonts-caused-layout-shift-field-notes-on-nextfont-size-adjust-and-arabic-fallback-metrics-2288",
+    "publishedOn": "2026-10-15"
+  },
+  {
+    "id": 4860269,
+    "title": "Why My CDN Cache Never Hit: Field Notes on Cache-Control, s-maxage, and stale-while-revalidate",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-cdn-cache-never-hit-field-notes-on-cache-control-s-maxage-and-stale-while-revalidate-4ga4",
+    "publishedOn": "2026-10-16"
+  },
+  {
+    "id": 4865874,
+    "title": "Why My Node Process Kept Growing: Field Notes on Heap Snapshots, Module-Scope Caches, and Leaks That Only Appear When Instances Are Reused",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-node-process-kept-growing-field-notes-on-heap-snapshots-module-scope-caches-and-leaks-2hdl",
+    "publishedOn": "2026-10-17"
+  },
+  {
+    "id": 4875613,
+    "title": "Why My Playwright Tests Passed Locally and Failed in CI: Field Notes on Auto-Waiting, Test Isolation, and Trace-Driven Debugging",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-playwright-tests-passed-locally-and-failed-in-ci-field-notes-on-auto-waiting-test-53mg",
+    "publishedOn": "2026-10-19"
+  },
+  {
+    "id": 4881456,
+    "title": "Why My Deploy Broke Every Open Tab: Field Notes on ChunkLoadError, Deployment Skew, and Versioned Clients",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-deploy-broke-every-open-tab-field-notes-on-chunkloaderror-deployment-skew-and-versioned-2ig5",
+    "publishedOn": "2026-10-20"
+  },
+  {
+    "id": 4919364,
+    "title": "Why My Pagination Got Slower Every Page: Field Notes on OFFSET, Keyset Cursors, and Stable Sort Keys",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-pagination-got-slower-every-page-field-notes-on-offset-keyset-cursors-and-stable-sort-keys-jpi",
+    "publishedOn": "2026-10-26"
+  },
+  {
+    "id": 4938681,
+    "title": "Why My Retries Made an Outage Worse: Field Notes on Idempotency Keys, Backoff with Jitter, and Circuit Breakers",
+    "url": "https://dev.to/ahmed_mahmoud360/why-my-retries-made-an-outage-worse-field-notes-on-idempotency-keys-backoff-with-jitter-and-25ih",
+    "publishedOn": "2026-10-29"
+  },
+  {
+    "id": 4945464,
+    "title": "Why a Better System Prompt Didn't Stop Prompt Injection: Field Notes on the Lethal Trifecta, Scoped Tools, and Untrusted Output",
+    "url": "https://dev.to/ahmed_mahmoud360/why-a-better-system-prompt-didnt-stop-prompt-injection-field-notes-on-the-lethal-trifecta-scoped-3kaa",
+    "publishedOn": "2026-10-30"
+  },
+  {
+    "id": 4951293,
+    "title": "Why Two Tabs Silently Overwrote Each Other: Field Notes on Lost Updates, Version Columns, and ETags",
+    "url": "https://dev.to/ahmed_mahmoud360/why-two-tabs-silently-overwrote-each-other-field-notes-on-lost-updates-version-columns-and-etags-1gem",
+    "publishedOn": "2026-10-31"
+  },
+  {
+    "id": 4967245,
+    "title": "Node.js 20 End-of-Life on Vercel: Migrating to Node 24 — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/nodejs-20-end-of-life-on-vercel-migrating-to-node-24-field-notes-52j3",
+    "publishedOn": "2026-11-03"
+  },
+  {
+    "id": 4973715,
+    "title": "Migrating vercel.json to vercel.ts: Field Notes on Typed Vercel Config",
+    "url": "https://dev.to/ahmed_mahmoud360/migrating-verceljson-to-vercelts-field-notes-on-typed-vercel-config-310l",
+    "publishedOn": "2026-11-04"
+  },
+  {
+    "id": 4997421,
+    "title": "Vercel Flags SDK: Feature Flags in Next.js App Router, Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/vercel-flags-sdk-feature-flags-in-nextjs-app-router-field-notes-1368",
+    "publishedOn": "2026-11-08"
+  },
+  {
+    "id": 5039950,
+    "title": "Claude Code Hooks: Deterministic Guardrails for AI Coding Agents — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/claude-code-hooks-deterministic-guardrails-for-ai-coding-agents-field-notes-1db5",
+    "publishedOn": "2026-11-15"
+  },
+  {
+    "id": 5054899,
+    "title": "Graceful Shutdown in Node.js and NestJS on Docker: SIGTERM, Draining, and Hook Order — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/graceful-shutdown-in-nodejs-and-nestjs-on-docker-sigterm-draining-and-hook-order-field-notes-12ei",
+    "publishedOn": "2026-11-17"
+  },
+  {
+    "id": 5112607,
+    "title": "CORS with Cookies Between Next.js and a NestJS API: Preflights, Credentials, and When to Proxy Instead — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/cors-with-cookies-between-nextjs-and-a-nestjs-api-preflights-credentials-and-when-to-proxy-5e50",
+    "publishedOn": "2026-11-25"
+  },
+  {
+    "id": 5122275,
+    "title": "JSON-LD in the Next.js App Router: Typed Schema, XSS-Safe Serialization, and What Google Still Uses — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/json-ld-in-the-nextjs-app-router-typed-schema-xss-safe-serialization-and-what-google-still-uses-1j4p",
+    "publishedOn": "2026-11-26"
+  },
+  {
+    "id": 5130397,
+    "title": "The Transactional Outbox Pattern in Postgres and NestJS: Ending Dual Writes Between Your Database and Your Queue — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/the-transactional-outbox-pattern-in-postgres-and-nestjs-ending-dual-writes-between-your-database-2kkf",
+    "publishedOn": "2026-11-27"
+  },
+  {
+    "id": 5137335,
+    "title": "Typed API Contracts from NestJS to Next.js with OpenAPI: openapi-typescript, openapi-fetch, and Where the Types Lie — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/typed-api-contracts-from-nestjs-to-nextjs-with-openapi-openapi-typescript-openapi-fetch-and-8lf",
+    "publishedOn": "2026-11-28"
+  },
+  {
+    "id": 5102727,
+    "title": "Add Four Cost Guards to a Streaming Next.js AI Route with Upstash Redis (Step by Step)",
+    "url": "https://dev.to/ahmed_mahmoud360/add-four-cost-guards-to-a-streaming-nextjs-ai-route-with-upstash-redis-step-by-step-11c",
+    "publishedOn": "2026-11-29"
+  },
+  {
+    "id": 5146668,
+    "title": "Cache Stampedes in Node.js: Request Coalescing, Redis Locks, and Stale-While-Revalidate for Hot Keys — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/cache-stampedes-in-nodejs-request-coalescing-redis-locks-and-stale-while-revalidate-for-hot-3eca",
+    "publishedOn": "2026-11-29"
+  },
+  {
+    "id": 5149675,
+    "title": "Speculation Rules in Next.js: Prerendering Hard Navigations Without Breaking Analytics or CSP — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/speculation-rules-in-nextjs-prerendering-hard-navigations-without-breaking-analytics-or-csp--1b46",
+    "publishedOn": "2026-11-30"
+  },
+  {
+    "id": 5157276,
+    "title": "Refresh Token Rotation in NestJS and Next.js: Reuse Detection, Token Families, and the Parallel-Refresh Race — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/refresh-token-rotation-in-nestjs-and-nextjs-reuse-detection-token-families-and-the-2p",
+    "publishedOn": "2026-12-01"
+  },
+  {
+    "id": 5173385,
+    "title": "BullMQ 6 in NestJS: Stalled Jobs, Deduplication, and Moving Repeatable Jobs to Job Schedulers — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/bullmq-6-in-nestjs-stalled-jobs-deduplication-and-moving-repeatable-jobs-to-job-schedulers--5a77",
+    "publishedOn": "2026-12-03"
+  },
+  {
+    "id": 5188775,
+    "title": "React 19.2 Activity in Next.js 16: Hidden Routes, Re-running Effects, and Where useEffectEvent Fits — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/react-192-activity-in-nextjs-16-hidden-routes-re-running-effects-and-where-useeffectevent-fits-345o",
+    "publishedOn": "2026-12-05"
+  },
+  {
+    "id": 5203262,
+    "title": "Postgres Row-Level Security for Multi-Tenant Node.js Apps: Roles, Pooled Connections, and Blind Spots — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/postgres-row-level-security-for-multi-tenant-nodejs-apps-roles-pooled-connections-and-blind-1192",
+    "publishedOn": "2026-12-07"
+  },
+  {
+    "id": 5220333,
+    "title": "noUncheckedIndexedAccess and exactOptionalPropertyTypes: Turning On TypeScript's Strict-Plus Flags in a Real Codebase — Field Notes",
+    "url": "https://dev.to/ahmed_mahmoud360/nouncheckedindexedaccess-and-exactoptionalpropertytypes-turning-on-typescripts-strict-plus-flags-45na",
+    "publishedOn": "2026-12-09"
+  }
+]

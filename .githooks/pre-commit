@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Universal secret-scan pre-commit hook.
+# Install:    git config --global core.hooksPath ~/.git-hooks
+# Scanner:    gitleaks when installed, with the repo's .gitleaks.toml, else gitleaks.toml
+#             next to this hook, else gitleaks' defaults. Built-in patterns otherwise.
+# Output:     rule and file:line only. The matched value is never printed, so a blocked
+#             secret stays out of terminal scrollback and out of an agent's context.
+# One line:   a known false positive takes a `gitleaks:allow` comment on that line.
+# Bypass:     SKIP_SECRET_SCAN=1 git commit ...   (only for false positives)
+
+if [ "${SKIP_SECRET_SCAN:-0}" = "1" ]; then
+  echo "⚠️  SKIP_SECRET_SCAN=1 — secret scan bypassed."
+  exit 0
+fi
+
+RED=$'\e[31m'; YEL=$'\e[33m'; BLD=$'\e[1m'; RST=$'\e[0m'
+HOOK_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+
+# Staged files (added/copied/modified/renamed), excluding deletions.
+FILES_RAW=$(git diff --cached --name-only --diff-filter=ACMR)
+if [ -z "$FILES_RAW" ]; then exit 0; fi
+OLD_IFS=$IFS
+IFS=$'\n'
+set -f
+FILES=($FILES_RAW)
+set +f
+IFS=$OLD_IFS
+
+FAIL=0
+report() { printf '%s\n' "$1"; FAIL=1; }
+
+# 1. Block dangerous paths outright, at any depth.
+for f in "${FILES[@]}"; do
+  case "${f##*/}" in
+    .env.example|.env.sample|.env.template|.env.production) ;;
+    .env|.env.*|*.pem|*.key|*.p12|*.pfx|id_rsa|id_rsa.pub|id_dsa|id_ecdsa|id_ed25519|credentials.json|service-account*.json|*-keyfile.json)
+      report "${RED}${BLD}✗ refusing to commit sensitive path:${RST} $f" ;;
+  esac
+done
+
+# 2a. gitleaks over the staged diff.
+scan_gitleaks() {
+  local cfg="" out rc
+  if [ -f .gitleaks.toml ]; then cfg=.gitleaks.toml
+  elif [ -f "$HOOK_DIR/gitleaks.toml" ]; then cfg="$HOOK_DIR/gitleaks.toml"; fi
+  out=$(mktemp "${TMPDIR:-/tmp}/secret-scan.XXXXXX") || return 2
+  gitleaks git --pre-commit --staged --redact=100 --no-banner --log-level error --exit-code 0 \
+    ${cfg:+--config "$cfg"} --report-format json --report-path "$out" . >/dev/null 2>&1
+  rc=$?
+  if [ $rc -ne 0 ]; then rm -f "$out"; return 2; fi
+  local hits
+  if command -v jq >/dev/null 2>&1; then
+    hits=$(jq -r '.[] | "    \(.File):\(.StartLine)  (\(.RuleID))"' "$out")
+  else
+    hits=$(python3 -c 'import json,sys
+for f in json.load(open(sys.argv[1])): print("    %s:%s  (%s)" % (f["File"], f["StartLine"], f["RuleID"]))' "$out")
+  fi
+  rm -f "$out"
+  if [ -n "$hits" ]; then
+    report "${RED}${BLD}✗ gitleaks found secrets in staged changes${RST}"
+    printf '%s\n' "$hits" | head -20
+  fi
+  return 0
+}
+
+# 2b. Built-in patterns, for machines without gitleaks. Added lines only; reports
+#     file:line, never the line itself.
+scan_builtin() {
+  local index locs content
+  index=$(git diff --cached --no-color --no-ext-diff -U0 --src-prefix=a/ --dst-prefix=b/ -- "${FILES[@]}" | awk '
+    /^diff --git / { inhunk = 0; next }
+    !inhunk && /^\+\+\+ / { file = substr($0, 5); sub(/^"?b\//, "", file); sub(/"?\t?$/, "", file); next }
+    /^@@ / { inhunk = 1; match($0, /\+[0-9]+/); ln = substr($0, RSTART + 1, RLENGTH - 1) + 0; next }
+    inhunk && /^\+/ { if ($0 !~ /gitleaks:allow/) printf "%s:%d\t%s\n", file, ln, substr($0, 2); ln++ }
+  ')
+  [ -z "$index" ] && return 0
+  locs=$(printf '%s\n' "$index" | cut -f1)
+  content=$(printf '%s\n' "$index" | cut -f2-)
+
+  scan() {
+    local label="$1" pattern="$2" rows
+    rows=$(printf '%s\n' "$content" | grep -naE -- "$pattern" | cut -d: -f1)
+    if [ -n "$rows" ]; then
+      report "${RED}${BLD}✗ ${label}${RST}"
+      printf '%s\n' "$locs" | awk -v rows="$rows" '
+        BEGIN { n = split(rows, r, "\n"); for (i = 1; i <= n; i++) want[r[i]] = 1 }
+        (NR in want) { print "    " $0 }' | head -10
+    fi
+  }
+
+  scan "Connection string with password"        '(mongodb(\+srv)?|postgres(ql)?|mysql|mariadb|rediss?|amqps?)://[^[:space:]/@]*:[^@[:space:]/$<{]{3,}@'
+  scan "AWS access key id"                       '(^|[^A-Z0-9])(AKIA|ASIA)[0-9A-Z]{16}([^A-Z0-9]|$)'
+  scan "AWS secret key assignment"               '(aws_secret_access_key|AWS_SECRET_ACCESS_KEY)[[:space:]]*[:=][[:space:]]*[A-Za-z0-9/+=]{40}'
+  scan "Anthropic API key"                       'sk-ant-[A-Za-z0-9_-]{20,}'
+  scan "OpenAI API key"                          'sk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20}T3BlbkFJ[A-Za-z0-9]{20}'
+  scan "Slack token"                             'xox[abprs]-[A-Za-z0-9-]{10,}'
+  scan "Stripe live key / webhook secret"        '(sk|rk)_live_[A-Za-z0-9]{24,}|whsec_[A-Za-z0-9]{24,}'
+  scan "GitHub token"                            'gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}'
+  scan "GitLab PAT"                              'glpat-[A-Za-z0-9_-]{20,}'
+  scan "Google API key / OAuth client secret"    'AIza[0-9A-Za-z_-]{35}|GOCSPX-[A-Za-z0-9_-]{28}'
+  scan "npm token"                               'npm_[A-Za-z0-9]{36}'
+  scan "SendGrid / Brevo key"                    'SG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}|xkeysib-[a-f0-9]{64}-[A-Za-z0-9]{16}'
+  scan "Telegram bot token"                      '(^|[^0-9])[0-9]{8,10}:AA[0-9A-Za-z_-]{33}'
+  scan "Hugging Face / DigitalOcean token"       'hf_[A-Za-z]{34}|dop_v1_[a-f0-9]{64}'
+  scan "Private key block"                       '-----BEGIN ([A-Z]+ )?PRIVATE KEY-----'
+  scan "JWT signed token (3-part)"               'eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
+  scan "Generic password/secret/token literal"   '(password|passwd|secret|api[_-]?key|token)[[:space:]]*[:=][[:space:]]*["'\''`][^"'\''`[:space:]]{12,}["'\''`]'
+  scan "Secret-shaped hex (64 hex)"              '[A-Za-z0-9_-]{0,40}(secret|key)[A-Za-z0-9_-]{0,10}[[:space:]]*[:=][[:space:]]*[a-f0-9]{64}'
+}
+
+# 2. Content scan: gitleaks if it runs, built-in patterns if not.
+SCANNER=builtin
+if command -v gitleaks >/dev/null 2>&1; then
+  scan_gitleaks && SCANNER=gitleaks
+fi
+[ "$SCANNER" = builtin ] && scan_builtin
+
+if [ $FAIL -ne 0 ]; then
+  echo
+  echo "${YEL}${BLD}Pre-commit secret scan blocked this commit${RST} (scanner: $SCANNER; values not shown)."
+  echo "  - Move the value into a gitignored env file, or the Keychain / host env for production."
+  echo "  - One known false positive: add a ${BLD}gitleaks:allow${RST} comment on that line."
+  echo "  - Certain the whole commit is a false positive: ${BLD}SKIP_SECRET_SCAN=1 git commit ...${RST}"
+  exit 1
+fi
+
+exit 0
