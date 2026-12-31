@@ -83,7 +83,7 @@ export const errata: Erratum[] = [
     caughtOn: '2026-11-18',
     correction:
       'The row is written before the email goes out. If the process dies in between, the retry finds the row and skips the email for good.',
-    fix: 'Store a state, not a marker: pending, then sent. A retry may reclaim a stale pending row. A crash after sending can still duplicate, so pass the provider an idempotency key too.',
+    fix: 'Store a state, not a marker: pending, then sent. A retry that finds a fresh pending row must not acknowledge the message, and one that finds a stale row takes it over. A crash after sending can still duplicate, so pass the provider an idempotency key too.',
     silent: true,
     runs: 'postgres',
     runsNote: 'Real Postgres. The crash and the passing minute are simulated.',
@@ -135,7 +135,7 @@ export const errata: Erratum[] = [
     caughtOn: '2026-12-01',
     correction:
       'A stolen copy replayed in those 10 seconds starts its own chain. Neither side ever reuses a token again, so reuse detection never fires.',
-    fix: 'When issuing a token, revoke the other live tokens of that login that are older than the window. If the thief refreshes first, the user is the one signed out, but at least somebody notices.',
+    fix: 'When issuing a token, revoke the other live tokens of that login that are older than the window. If a revoked token comes back, end the whole login. Whoever refreshes first, both are signed out and only the user can sign in again.',
     silent: true,
     runs: 'postgres',
     runsNote: 'The article\u2019s SQL on real Postgres, with a clock that jumps a minute at a time.',

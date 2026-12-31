@@ -64,7 +64,7 @@ A partitioned parent has `relkind = 'p'`, so the check never looks at it. The co
 
 **Models, labelled.** Next.js and React do not run inside a bench. Those two use small models, and the page says so next to the button. The shell hook is modelled on the page too, but the tests run both real scripts in bash with `jq` missing.
 
-**Tests.** Every bench has to fail as published and hold when corrected. One test covers a limit of a fix: revoking older tokens stops a thief only if the user refreshes first. If the thief gets there first, the user is signed out. The entry says that as well.
+**Tests.** Every bench has to fail as published and hold when corrected. Two of my own first fixes were too weak, and there are tests for both now. A retry that arrives before the first claim expires must not be acknowledged, or the receipt is still lost. And a thief who refreshes before the user must be locked out too. Whoever goes first, both sessions end and the user signs in again.
 
 The page is rendered at build time with Vite and TypeScript, with no UI framework.
 

@@ -23,26 +23,37 @@ export async function insertThenAct(version: Version, db: Sql): Promise<Run> {
              WHERE p.status = 'pending' AND p.claimed_at < now() - interval '30 seconds'
          RETURNING message_id`;
 
-  const consume = async (crash: boolean) => {
+  type Delivery = { did: string; acknowledged: boolean };
+  const consume = async (crash = false): Promise<Delivery> => {
     const { rows } = await db.query(claim, ['msg_1']);
-    if (rows.length === 0) return 'skipped as already handled';
-    if (crash) return 'row written, then the process dies';
+    if (rows.length === 0) {
+      const seen = await db.query<{ status: string }>('SELECT status FROM processed_messages WHERE message_id = $1', ['msg_1']);
+      if (version === 'published' || seen.rows[0]?.status === 'sent') return { did: 'skipped as already handled', acknowledged: true };
+      return { did: 'claimed but not sent, so the queue must try again', acknowledged: false };
+    }
+    if (crash) return { did: 'row written, then the process dies', acknowledged: false };
     emails.push('receipt');
     if (version === 'corrected') {
       await db.query(`UPDATE processed_messages SET status = 'sent' WHERE message_id = $1`, ['msg_1']);
     }
-    return 'email sent';
+    return { did: 'email sent', acknowledged: true };
   };
 
-  const steps: Step[] = [plain(`Delivery 1: ${await consume(true)}`)];
-  await db.exec(`UPDATE processed_messages SET claimed_at = claimed_at - interval '1 minute'`);
-  steps.push(plain('A minute passes. The queue delivers again.'));
-  const second = await consume(false);
-  steps.push((emails.length === 1 ? good : bad)(`Delivery 2: ${second}`));
-  await db.exec(`UPDATE processed_messages SET claimed_at = claimed_at - interval '1 minute'`);
-  steps.push(plain(`Delivery 3: ${await consume(false)}`));
+  // The queue delivers until a delivery is acknowledged. The second one comes at once, the third a minute later.
+  const steps: Step[] = [];
+  let acknowledged = false;
+  for (let n = 1; n <= 3 && !acknowledged; n++) {
+    if (n === 3) {
+      await db.exec(`UPDATE processed_messages SET claimed_at = claimed_at - interval '1 minute'`);
+      steps.push(plain('A minute passes, and the claim expires.'));
+    }
+    const delivery = await consume(n === 1);
+    acknowledged = delivery.acknowledged;
+    steps.push((acknowledged ? (emails.length ? good : bad) : plain)(`Delivery ${n}: ${delivery.did}`));
+  }
+  if (emails.length) steps.push(plain(`A duplicate arrives: ${(await consume()).did}`));
 
-  const holds = emails.length === 1;
+  const holds = acknowledged && emails.length === 1;
   steps.push((holds ? good : bad)(`Receipts sent: ${emails.length}`));
   return { holds, verdict: holds ? 'One receipt, once.' : 'The customer never gets a receipt.', steps };
 }
@@ -152,15 +163,17 @@ export async function graceWindow(version: Version, db: Sql, firstToRefresh: 'us
       [raw],
     );
     if (consumed.rows[0]) return issue(consumed.rows[0].family_id);
-    const { rows } = await db.query<{ family_id: number; rotated: boolean; in_grace: boolean }>(
-      `SELECT family_id, rotated_at IS NOT NULL AS rotated,
+    // Corrected: a retired token that comes back counts as reuse too
+    const used = version === 'published' ? 'rotated_at IS NOT NULL' : '(rotated_at IS NOT NULL OR revoked_at IS NOT NULL)';
+    const { rows } = await db.query<{ family_id: number; used: boolean; in_grace: boolean }>(
+      `SELECT family_id, ${used} AS used,
               rotated_at > now() - interval '10 seconds' AND revoked_at IS NULL AND expires_at > now() AS in_grace
          FROM refresh_tokens WHERE token_hash = ${HASH}`,
       [raw],
     );
     const seen = rows[0];
     if (seen?.in_grace) return issue(seen.family_id);
-    if (seen?.rotated) {
+    if (seen?.used) {
       await db.query('UPDATE refresh_tokens SET revoked_at = now() WHERE family_id = $1 AND revoked_at IS NULL', [seen.family_id]);
     }
     return null;
@@ -193,15 +206,15 @@ export async function graceWindow(version: Version, db: Sql, firstToRefresh: 'us
   }
   const { rows } = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM refresh_tokens WHERE revoked_at IS NOT NULL');
   const revoked = rows[0]?.n ?? 0;
-  const holds = !(held.user && held.thief);
+  const holds = !held.thief;
   steps.push(
     plain('Both refresh once a minute for five minutes.'),
-    plain(`User: ${refreshes.user} refreshes. Thief: ${refreshes.thief}.`),
+    plain(`Refreshes that worked: user ${refreshes.user}, thief ${refreshes.thief}.`),
     (holds ? good : bad)(`Tokens revoked: ${revoked}`),
   );
   return {
     holds,
-    verdict: holds ? `Only the ${held.user ? 'user' : 'thief'} is still signed in.` : 'Two people share one session, and nothing notices.',
+    verdict: holds ? 'The thief is locked out, and the user signs in again.' : 'Two people share one session, and nothing notices.',
     steps,
   };
 }

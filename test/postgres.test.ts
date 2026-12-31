@@ -17,7 +17,14 @@ test('insertThenAct: the published version loses the receipt', async () => {
   assert.match(text(published), /Receipts sent: 0/);
   const corrected = await insertThenAct('corrected', db);
   assert.equal(corrected.holds, true);
-  assert.match(text(corrected), /Delivery 3: skipped/);
+  assert.match(text(corrected), /Delivery 3: email sent[\s\S]*duplicate arrives: skipped/);
+});
+
+test('insertThenAct: an early retry is acknowledged as published, but not when corrected', async () => {
+  assert.match(text(await insertThenAct('published', db)), /Delivery 2: skipped/);
+  const corrected = text(await insertThenAct('corrected', db));
+  assert.match(corrected, /Delivery 2: claimed but not sent, so the queue must try again/);
+  assert.match(corrected, /Receipts sent: 1/);
 });
 
 test('outboxOrder: created arrives last as published, first when corrected', async () => {
@@ -34,17 +41,23 @@ test('outboxOrder: the fix does not hold up another order', async () => {
   assert.ok(other >= 0 && other < blocked);
 });
 
-test('graceWindow: both stay signed in as published, one when corrected', async () => {
+test('graceWindow: both stay signed in as published', async () => {
   const published = await graceWindow('published', db);
   assert.equal(published.holds, false);
-  assert.match(text(published), /User: 5 refreshes. Thief: 5./);
+  assert.match(text(published), /user 5, thief 5/);
   assert.match(text(published), /Tokens revoked: 0/);
-  assert.match((await graceWindow('corrected', db)).verdict, /Only the user/);
 });
 
-test('graceWindow: if the thief refreshes first, the user is signed out, as the page says', async () => {
-  assert.match((await graceWindow('corrected', db, 'thief')).verdict, /Only the thief/);
-});
+for (const [first, counts] of [['user', /user 1, thief 0/], ['thief', /user 0, thief 1/]] as const) {
+  test(`graceWindow: corrected, the thief is locked out when the ${first} refreshes first`, async () => {
+    const run = await graceWindow('corrected', db, first);
+    assert.equal(run.holds, true);
+    assert.match(text(run), counts);
+    // Nothing in the family is live any more, so both have to sign in again
+    const { rows } = await db.query('SELECT 1 FROM refresh_tokens WHERE rotated_at IS NULL AND revoked_at IS NULL');
+    assert.equal(rows.length, 0);
+  });
+}
 
 test('partitionCheck: green check and a leak as published, caught when corrected', async () => {
   const published = await partitionCheck('published', db);

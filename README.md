@@ -38,8 +38,9 @@ The page says the same next to each button.
 
 ## Tests
 
-Each bench must fail as published and hold when corrected. The tests also cover what the fixes do not solve: with the
-grace-window fix, a thief who refreshes first keeps the session and the user is signed out.
+Each bench must fail as published and hold when corrected. The tests also cover the cases a first fix gets wrong:
+an early retry must not be acknowledged while the receipt is unsent, and a thief who refreshes before the user must
+still be locked out.
 
 ## Credit
 
