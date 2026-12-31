@@ -27,5 +27,6 @@ correction can be run, as published and as corrected.
 - [x] Check in a browser: desktop, phone width, keyboard, console
 - [x] Screenshots
 - [x] Post draft (Markdown; DEV draft waits for sign-in)
-- [ ] Owner approval: public repo, demo, publish
+- [x] Owner approval: public repo, demo, publish
+- [x] Demo live on Cloudflare Pages and checked
 - [ ] Publish, confirm tags and entry

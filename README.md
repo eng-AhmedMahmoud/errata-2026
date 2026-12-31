@@ -1,5 +1,7 @@
 # Errata 2026
 
+Live: https://errata-2026.pages.dev
+
 My 2026 on DEV, filed by what I got wrong: nine mistakes from the articles I published this year, the readers who caught
 them, and code that runs each one twice, as published and as corrected.
 

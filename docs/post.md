@@ -26,25 +26,23 @@ The ninth is the reverse. A proxy weakens an ETag, and every save is refused as 
 
 ## Demo
 
-<!-- DEMO LINK, added only after approval -->
+**[errata-2026.pages.dev](https://errata-2026.pages.dev)**. Every entry has its own buttons, and nothing needs an account.
 
-<!-- The four paths below become uploaded image URLs in the DEV draft -->
-
-![The top of Errata 2026: the headline "82 articles. Nine mistakes I published." above a strip of the year, with a tick for each article and a red bar for each mistake](screenshots/top.png)
+![The top of Errata 2026: the headline "82 articles. Nine mistakes I published." above a strip of the year, with a tick for each article and a red bar for each mistake](https://raw.githubusercontent.com/eng-AhmedMahmoud/errata-2026/main/docs/screenshots/top.png)
 
 This is the outbox entry after *Run as published*:
 
-![The outbox entry run as published. The consumer sees order-1 as paid, shipped, created](screenshots/outbox-order-published.png)
+![The outbox entry run as published. The consumer sees order-1 as paid, shipped, created](https://raw.githubusercontent.com/eng-AhmedMahmoud/errata-2026/main/docs/screenshots/outbox-order-published.png)
 
 And the partition check, first as published and then corrected:
 
-![The partition check run as published. CI passes and tenant A reads one row of tenant B](screenshots/partition-check-published.png)
+![The partition check run as published. CI passes and tenant A reads one row of tenant B](https://raw.githubusercontent.com/eng-AhmedMahmoud/errata-2026/main/docs/screenshots/partition-check-published.png)
 
-![The partition check corrected. CI fails and names the invoices table, and tenant A reads no rows of tenant B](screenshots/partition-check-corrected.png)
+![The partition check corrected. CI fails and names the invoices table, and tenant A reads no rows of tenant B](https://raw.githubusercontent.com/eng-AhmedMahmoud/errata-2026/main/docs/screenshots/partition-check-corrected.png)
 
 ## Code
 
-<!-- REPO LINK, added only after approval -->
+{% github eng-AhmedMahmoud/errata-2026 %}
 
 ## How I Built It
 
