@@ -23,9 +23,9 @@ correction can be run, as published and as corrected.
 - [x] Read the rules, record them
 - [x] Choose the idea, verify each claim against the published text
 - [x] Write benches, page, tests
-- [ ] Install, lint, type check, test, build (after the release window)
-- [ ] Check in a browser: desktop, phone width, keyboard, console
-- [ ] Screenshots
-- [ ] Post draft
+- [x] Install, lint, type check, test, build (after the release window)
+- [x] Check in a browser: desktop, phone width, keyboard, console
+- [x] Screenshots
+- [x] Post draft (Markdown; DEV draft waits for sign-in)
 - [ ] Owner approval: public repo, demo, publish
 - [ ] Publish, confirm tags and entry
